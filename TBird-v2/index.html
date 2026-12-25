@@ -415,7 +415,7 @@ st.forEach((c,i)=>{c.onpointerenter=()=>{over=true;if(wide.matches)act(i)};c.onp
 if(!calm){const so=new IntersectionObserver(e=>{if(!e[0].isIntersecting||!wide.matches)return;so.disconnect();[0,1,2,-1].forEach((k,j)=>setTimeout(()=>{if(!over)act(k)},500+j*1400))},{threshold:.45});so.observe($('#steps'))}
 
 // «Почему TBird»: карточки медленно едут по кольцу
-const orb=$('#orb'),oc=$$('.dc',orb);let A=0,Bb=0,ang=0,sp=1,stop=false,last=0;const base=[207,87,327],TURN=80;
+const orb=$('#orb'),oc=$$('.dc',orb);let A=0,Bb=0,ang=0,sp=1,stop=false,last=0;const base=[207,87,327],TURN=160;
 function size(){if(!wide.matches){orb.style.height='';oc.forEach(c=>c.style.transform='');return}
  const w=oc[0].offsetWidth,h=Math.max(...oc.map(c=>c.offsetHeight));A=Math.min((orb.clientWidth-w)/2,515);Bb=h*.645;orb.style.height=2*Bb+h+'px';place()}
 function place(){oc.forEach((c,i)=>{const a=(base[i]+ang)*Math.PI/180;c.style.transform=`translate(-50%,-50%) translate3d(${(A*Math.cos(a)).toFixed(2)}px,${(Bb*Math.sin(a)).toFixed(2)}px,0)`})}
