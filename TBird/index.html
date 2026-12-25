@@ -35,9 +35,8 @@ h3{font-weight:500;font-size:22px;line-height:33px}
 .ln{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .4s var(--e),color .25s}
 @media(hover:hover){.ln:hover,a:hover>.ln{background-size:100% 1px;color:var(--or)}}
 /* появление */
-.js [data-r]{opacity:0;translate:0 46px;transition:opacity .9s var(--e) calc(var(--i,0)*.12s),translate .9s var(--e) calc(var(--i,0)*.12s),transform .5s var(--e),box-shadow .5s}
+.js [data-r]{opacity:0;translate:0 16px;transition:opacity .5s ease-out calc(var(--i,0)*.06s),translate .5s ease-out calc(var(--i,0)*.06s),transform .5s var(--e),box-shadow .5s}
 .js [data-r].in{opacity:1;translate:0 0}
-.js h2[data-r]{translate:0 26px}
 .ph{overflow:hidden;border-radius:30px}.ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--e)}
 @media(hover:hover){.zoom:hover .ph img{transform:scale(1.07)}}
 </style>
@@ -113,8 +112,8 @@ nav a:hover .ic{color:var(--or);transform:translateY(-3px) rotate(-8deg)}nav img
 .play{display:none}
 h1{font-weight:500;font-size:40px;line-height:50px;color:var(--or);margin-top:15px}
 .sub{font-weight:500;font-size:22px;line-height:33px;margin-top:5px}
-.js h1 span{display:inline-block;opacity:0;transform:translateY(60%) rotate(4deg);animation:up .9s var(--e) forwards;animation-delay:calc(var(--i)*.12s + .1s)}
-.js .sub{opacity:0;animation:up .9s var(--e) .4s forwards}
+.js h1 span{display:inline-block;opacity:0;transform:translateY(16px);animation:up .5s ease-out forwards}
+.js .sub{opacity:0;animation:up .5s ease-out .1s forwards}
 @keyframes up{to{opacity:1;transform:none}}
 .find{display:grid;grid-template-columns:1fr 1fr;gap:20px 8px;margin-top:15px;position:relative;z-index:20}
 .f{position:relative}.f.l{grid-column:1/-1}
@@ -132,8 +131,7 @@ h1{font-weight:500;font-size:40px;line-height:50px;color:var(--or);margin-top:15
 h1{color:#fff;margin:0;font-size:clamp(48px,3.65vw,70px);line-height:1.08}.sub{color:#fff;font-size:25px;margin-top:20px}
 .find{margin-top:44px;text-align:left}.f>button{background:rgba(255,255,255,.95);border-color:transparent}
 .play{display:grid;place-items:center;position:absolute;inset:0;margin:auto;width:clamp(84px,6.5vw,124px);aspect-ratio:124/88;transition:transform .45s var(--e),opacity .45s}
-.play svg{position:relative;width:100%;height:100%}.play::before,.play::after{content:"";position:absolute;inset:0;border-radius:26px;animation:pulse 2.8s ease-out infinite}.play::after{animation-delay:1.4s}
-@keyframes pulse{from{box-shadow:0 0 0 0 rgba(241,141,41,.75)}to{box-shadow:0 0 0 44px rgba(241,141,41,0)}}
+.play svg{position:relative;width:100%;height:100%}
 .play:hover{transform:scale(1.1)}.video.run .play{opacity:0}.video.run:hover .play{opacity:.85}}
 @media(min-width:1100px){
 .hero{padding-top:78px}
@@ -174,12 +172,12 @@ h1{color:#fff;margin:0;font-size:clamp(48px,3.65vw,70px);line-height:1.08}.sub{c
 @media(min-width:700px){.bens{max-width:560px;margin:auto}}
 @media(min-width:1100px){:root{--h2:clamp(44px,3.13vw,60px);--h2l:1.25;--b:clamp(16px,1vw,19px);--bl:1.42}
 h2{text-align:center}h3{font-size:clamp(20px,1.3vw,25px);line-height:1.32}
-.ben{padding:48px 0 141px}.bens{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,3.5vw,67px);max-width:none;perspective:1400px}
+.ben{padding:48px 0 141px}.bens{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,3.5vw,67px);max-width:none}
 .bn,.bn.open:not(:last-child),.bn:not(.open):not(:last-child){padding:70px 40px}.bn+.bn{margin:0}.bn:nth-child(2){background:#fff;color:var(--ink)}
 .bn:nth-child(2) svg{fill:var(--or)}
 .bh{flex-direction:column-reverse;gap:26px;justify-content:flex-end;cursor:default}.bh h3{max-width:none;min-height:2.64em}
 .bb,.bn.open .bb{grid-template-rows:1fr;margin-top:25px}.bb>div{opacity:1}.bb p:first-child{border:0;padding:0;margin:0}
-.bn{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}.bn:hover{box-shadow:0 30px 80px rgba(14,31,53,.16)}
+.bn:hover{box-shadow:0 30px 80px rgba(14,31,53,.16)}
 .ben .two{display:flex}
 .two{flex-direction:row;justify-content:center;gap:70px}.two .btn{width:clamp(260px,18.2vw,350px);height:clamp(76px,5.2vw,100px);font-size:clamp(24px,1.67vw,32px)}
 .ben .two{margin-top:100px}}
@@ -231,8 +229,7 @@ h2{text-align:center}h3{font-size:clamp(20px,1.3vw,25px);line-height:1.32}
 <style>
 .why{position:relative;padding:40px 0;background:linear-gradient(180deg,#f18c29 5%,#f1af33);color:var(--w);overflow:clip}
 .why::before,.why::after{content:"";position:absolute;border-radius:50%;border:80px solid rgba(255,120,40,.22)}
-.why::before{width:513px;height:513px;left:-152px;top:43px;animation:br 9s ease-in-out infinite alternate}.why::after{width:340px;height:340px;right:-133px;top:511px;animation:br 11s ease-in-out infinite alternate-reverse}
-@keyframes br{to{transform:scale(1.12) translate(10px,-12px)}}
+.why::before{width:513px;height:513px;left:-152px;top:43px}.why::after{width:340px;height:340px;right:-133px;top:511px}
 .why .wrap{position:relative;z-index:1}.why h3{margin-top:30px}.why p{margin-top:20px}.why p+p{margin-top:25px}
 .ring{display:none}
 @media(min-width:1100px){
@@ -243,9 +240,7 @@ h2{text-align:center}h3{font-size:clamp(20px,1.3vw,25px);line-height:1.32}
 @supports(corner-shape:squircle){.orb .dc{border-radius:96px;corner-shape:squircle}}
 .orb .dc:hover{box-shadow:0 30px 90px rgba(14,31,53,.24)}
 .orb .ph{height:auto;aspect-ratio:473/282;border-radius:40px}.why .orb p{margin-top:16px}.orb .dc p+p{margin-top:1.4em}
-.ring{display:block;position:absolute;left:50%;top:50%;width:min(77%,1222px);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:rgba(241,141,41,.5);backdrop-filter:blur(10px);-webkit-mask:radial-gradient(closest-side,transparent 75.3%,#000 75.6%);mask:radial-gradient(closest-side,transparent 75.3%,#000 75.6%)}
-.ring::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 62%,rgba(255,214,59,.55) 98%,transparent);animation:spin 26.7s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}}
+.ring{display:block;position:absolute;left:50%;top:50%;width:min(77%,1222px);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:rgba(241,141,41,.5);backdrop-filter:blur(10px);-webkit-mask:radial-gradient(closest-side,transparent 75.3%,#000 75.6%);mask:radial-gradient(closest-side,transparent 75.3%,#000 75.6%)}}
 </style>
 <section class="why" id="why"><div class="wrap">
 <h2 data-r>Почему TBird — это выгодно</h2>
@@ -261,7 +256,7 @@ h2{text-align:center}h3{font-size:clamp(20px,1.3vw,25px);line-height:1.32}
 .rc{flex:none;width:min(350px,100vw - 40px);scroll-snap-align:center;background:#fff;border-radius:40px;box-shadow:var(--sh);padding:40px 34px;text-align:center;font-size:16px;line-height:24px;color:var(--ink)}
 .rc blockquote{margin:28px 0 20px;text-align:left}.rc b{font-weight:500;color:#000}
 .stars{display:flex;gap:4px;justify-content:center}.stars img{width:16px;height:16px}
-.js .stars img{scale:0;rotate:-90deg;transition:scale .5s var(--e),rotate .5s var(--e)}.js .rc.in .stars img{scale:1;rotate:0deg;transition-delay:calc(var(--i)*.09s + .3s)}
+
 .rc .pic{width:76px;height:76px;margin:18px auto 0;border-radius:50%;border:3px solid var(--or);background:#fff}
 .uni{position:relative;width:min(100% - 40px,1440px);min-height:546px;margin:42px auto 0;border-radius:40px;padding:86px 40px 52px;display:flex;flex-direction:column;justify-content:space-between;color:var(--w);background:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.25)),url(img/cta1m.webp) 50%/cover}
 .uni h2{color:var(--w)}@media(max-width:699px){.two .k{background:var(--w);color:var(--ink)}.two .w{background:var(--or);color:#fff}.two .w:hover{color:#fff;box-shadow:var(--shb)}}
@@ -310,7 +305,6 @@ h2{text-align:center}h3{font-size:clamp(20px,1.3vw,25px);line-height:1.32}
 .g::before{width:420px;height:420px;right:-190px;bottom:-250px;background:radial-gradient(closest-side,rgba(255,210,48,.95),rgba(255,200,48,.4) 55%,transparent)}
 .g::after{width:182px;height:182px;right:18px;top:-54px;background:rgba(236,126,32,.38)}
 .g:nth-child(2)::after{width:196px;height:196px;right:14px;top:94px}.g:nth-child(3)::after{width:230px;height:230px;right:-90px;top:-80px;background:none;border:50px solid rgba(241,130,41,.4)}
-.g:hover::before{transform:scale(1.35) translate(-30px,-20px)}.g:hover::after{transform:scale(1.18)}
 .fly{position:absolute;right:15px;bottom:14px;width:80px}
 @media(min-width:700px){.gar .wrap{text-align:center}.gt{justify-items:center}.gc{text-align:left}.gc{grid-template-columns:repeat(3,1fr);gap:16px}.g{padding:32px 24px 60px;font-size:17px;line-height:25px}}
 @media(min-width:1100px){.gar{background:#fcfafa;padding:150px 0}.gar h2{color:var(--ink)}.gs{max-width:640px;margin:20px auto 0;font-size:25px}
@@ -326,22 +320,21 @@ h2{text-align:center}h3{font-size:clamp(20px,1.3vw,25px);line-height:1.32}
 <style>
 .cta{padding:38px 0}
 .cm{position:relative;overflow:hidden;width:min(100% - 40px,460px);margin:auto;height:762px;border-radius:40px;background:#555;color:var(--w);padding:281px 40px 0}
-.cm>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:57% 50%}.cm::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.28),rgba(0,0,0,.42))}
+.cm>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}.cm::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.06) 25%,rgba(0,0,0,.36) 42%,rgba(0,0,0,.42))}
 .cm>div{position:relative;z-index:1}.cm h2{font-size:40px;line-height:50px;margin-bottom:49px}.cd{display:none}
 @media(min-width:700px){.cm{display:none}.cta{padding:0}
 .cd{position:relative;isolation:isolate;overflow:hidden;height:clamp(430px,36.6vw,702px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(36px,3.1vw,60px);padding-bottom:4vw;background:radial-gradient(32% 60% at 50% 112%,rgba(255,214,59,.75),transparent),radial-gradient(34% 90% at 94% 22%,rgba(255,214,59,.6),transparent),radial-gradient(30% 80% at 2% 112%,rgba(255,214,59,.6),transparent),var(--or);color:var(--w)}
 .cd h2{text-align:center;font-size:clamp(36px,3.13vw,60px);line-height:1.25}
-.cd .o1{position:absolute;z-index:-2;width:42vw;height:43.7vw;right:-17.7vw;top:-19.5vw;border-radius:50%;border:9.4vw solid rgba(255,93,34,.45);animation:br 8s ease-in-out infinite alternate}
-.cd .girl,.cd .hand{position:absolute;z-index:-1;bottom:0;will-change:transform}
-.cd .girl{left:-15.1vw;height:100%}.cd .hand{right:0;bottom:-.7vw;width:27vw}
-.cd .girl img{height:100%;width:auto;transform-origin:50% 100%;animation:sway 7s ease-in-out infinite}.cd .hand img{width:100%;transform-origin:80% 0;animation:bag 6s ease-in-out infinite}
-@keyframes sway{50%{transform:rotate(1.2deg) scale(1.012)}}@keyframes bag{50%{transform:translateY(-12px) rotate(-1.6deg)}}
-.js .girl,.js .hand{opacity:0;translate:-140px 0;transition:translate 1.3s var(--e),opacity .8s}.js .hand{translate:160px 0}.js .cd.in .girl,.js .cd.in .hand{opacity:1;translate:0 0}}
+.cd .o1{position:absolute;z-index:-2;width:42vw;height:43.7vw;right:-17.7vw;top:-19.5vw;border-radius:50%;border:9.4vw solid rgba(255,93,34,.45)}
+.cd .girl,.cd .hand{position:absolute;z-index:-1;bottom:0}
+.cd .girl{left:-5vw;height:96%;bottom:-14px}.cd .hand{right:0;bottom:calc(-.7vw - 14px);width:27vw}
+.cd .girl img{height:100%;width:auto}.cd .hand img{width:100%}
+}
 @media(min-width:700px) and (max-width:1099px){.cd .two{flex-direction:column;align-items:center;gap:18px}.cd{padding-left:14vw}.cd .girl{left:-9vw;height:74%}}
 </style>
 <section class="cta" id="cta">
-<div class="cm" data-r><img src="img/cta2m.webp" alt="Девушка с ключами от квартиры"><div><h2>Отдыхайте<br>и работайте<br>в Москве<br>с комфортом</h2><div class="two"><a class="btn k" href="#how">Сдать жилье</a><a class="btn w" href="#where">Снять жилье</a></div></div></div>
-<div class="cd" id="cd"><i class="o1"></i><div class="girl"><img src="img/girl.webp" alt="Девушка с ключами от квартиры"></div><div class="hand"><img src="img/handbag.webp" alt="Рука с желтым чемоданом"></div><h2 data-r>Снимайте жилье<br> на своих условиях</h2><div class="two" data-r><a class="btn k" href="#how">Сдать жилье</a><a class="btn w" href="#where">Снять жилье</a></div></div>
+<div class="cm" data-r><img src="img/cta3m.webp" alt="Девушка с ключами от квартиры"><div><h2>Отдыхайте<br>и работайте<br>в Москве<br>с комфортом</h2><div class="two"><a class="btn k" href="#how">Сдать жилье</a><a class="btn w" href="#where">Снять жилье</a></div></div></div>
+<div class="cd" id="cd"><i class="o1"></i><div class="girl"><img src="img/girl2.webp" alt="Девушка с ключами от квартиры"></div><div class="hand"><img src="img/handbag.webp" alt="Рука с желтым чемоданом"></div><h2 data-r>Снимайте жилье<br> на своих условиях</h2><div class="two" data-r><a class="btn k" href="#how">Сдать жилье</a><a class="btn w" href="#where">Снять жилье</a></div></div>
 </section>
 </main>
 
@@ -355,13 +348,13 @@ footer{padding:0 0 38px}
 .tb{background:linear-gradient(#f18c29,#f1af33);-webkit-background-clip:text;background-clip:text;color:transparent}
 .nt{opacity:.5;font-size:12px;margin-top:40px}.cp{display:grid;gap:10px}
 .ms{position:absolute;right:31px;bottom:33px;width:87px;height:87px;border-radius:50%;background:var(--or);display:grid;place-items:center;transition:transform .4s var(--e)}.ms svg{width:44px;fill:var(--w)}
-.ms::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--or);z-index:-1;animation:pulse2 2.6s ease-out infinite}@keyframes pulse2{to{transform:scale(1.5);opacity:0}}.ft{isolation:isolate}.ms:hover{transform:scale(1.08) rotate(-5deg)}
+.ft{isolation:isolate}.ms:hover{transform:scale(1.08) rotate(-5deg)}
 @media(min-width:700px){footer{padding:40px 0}.fc{grid-template-columns:repeat(2,1fr)}}
 @media(min-width:1100px){footer{padding:124px 0 125px}.ft{display:grid;grid-template-columns:1fr auto;padding:108px 90px 35px;min-height:712px;align-content:start}
 .fh{grid-column:1/-1}.fh img{width:109px}.fc{grid-column:1/-1;grid-template-columns:auto auto auto auto auto;justify-content:space-between;gap:24px;padding:30px 0 66px}
 .so{padding:0;order:2}.so p{font-size:19px;font-weight:500}.so div{gap:6px;margin-left:-5px}.nt{order:4;grid-column:1/-1;margin:8px 0 0;font-size:16px}.cp{order:3;width:267px}
 .up{position:absolute;left:90px;bottom:35px}.up svg{width:85px;height:85px}.ms{right:90px;bottom:35px;width:85px;height:85px}.ft{padding-bottom:156px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js [data-r],.js h1 span,.js .sub,.js .girl,.js .hand,.js .stars img{opacity:1!important;translate:none!important;transform:none;scale:1!important;rotate:none!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js [data-r],.js h1 span,.js .sub,.js .girl,.js .hand{opacity:1!important;translate:none!important;transform:none;scale:1!important;rotate:none!important}}
 </style>
 <footer><div class="ft">
 <div class="fh"><a href="#top" class="logo" aria-label="TBird"><img src="img/flogo.svg" alt="TBird" width="109" height="51"></a><button class="up" id="up" aria-label="Наверх"><svg viewBox="0 0 85 85"><use href="#upi"/></svg></button></div>
@@ -383,8 +376,7 @@ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,wide=matchMedia
 const seen={};const vis=(el,k)=>new IntersectionObserver(e=>seen[k]=e[0].isIntersecting,{threshold:.15}).observe(el);
 
 // появление блоков
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target);$$('[data-n]',e.target).forEach(count)}),{threshold:.15});
-function count(n){if(calm||n.tagName!=='I')return;const to=+n.dataset.n,t0=performance.now();(function f(t){const p=Math.min(1,Math.max(0,(t-t0)/1500));n.textContent=Math.round(to*(1-(1-p)**4));if(p<1)requestAnimationFrame(f)})(t0)}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target)}),{threshold:.15});
 
 // шапка и меню
 const hdr=$('#hdr'),bur=$('#bur'),mm=$('#mm');
@@ -409,11 +401,9 @@ $('#find').onsubmit=e=>{e.preventDefault();$('#where').scrollIntoView();if(city)
 document.addEventListener('pointerdown',e=>{const b=e.target.closest('.btn');if(!b||calm)return;const r=b.getBoundingClientRect(),s=document.createElement('span');s.className='rip';s.style.cssText=`left:${e.clientX-r.left}px;top:${e.clientY-r.top}px;width:${r.width*2.2}px;height:${r.width*2.2}px`;b.append(s);setTimeout(()=>s.remove(),700)});
 $('#video .play').onclick=()=>$('#video').classList.toggle('run');
 
-// преимущества: наклон на десктопе, раскрытие на мобайле
+// преимущества: раскрытие на мобайле
 const bs=$$('.bn');
-bs.forEach(c=>{c.firstElementChild.onclick=()=>{if(wide.matches)return;const was=c.classList.contains('open');bs.forEach(x=>{const o=x===c&&!was;x.classList.toggle('open',o);x.firstElementChild.setAttribute('aria-expanded',o)})};
- c.onpointermove=e=>{if(!wide.matches||calm||e.pointerType==='touch')return;const r=c.getBoundingClientRect();c.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*9+'deg');c.style.setProperty('--rx',(.5-(e.clientY-r.top)/r.height)*7+'deg')};
- c.onpointerleave=()=>{c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg')}});
+bs.forEach(c=>{c.firstElementChild.onclick=()=>{if(wide.matches)return;const was=c.classList.contains('open');bs.forEach(x=>{const o=x===c&&!was;x.classList.toggle('open',o);x.firstElementChild.setAttribute('aria-expanded',o)})};});
 
 // колода: верхняя карточка уходит назад, по кругу
 function deck(el,order,ms){const cs=$$('.dc',el);let hold=0,x0=null,busy=false;
@@ -425,15 +415,15 @@ function deck(el,order,ms){const cs=$$('.dc',el);let hold=0,x0=null,busy=false;
  el.addEventListener('pointerdown',e=>{x0=e.clientX;hold=performance.now()});
  el.addEventListener('pointerup',e=>{if(x0===null)return;const d=e.clientX-x0;x0=null;if(e.target.closest('.btn'))return;next(d>30?1:-1)});
  el.addEventListener('pointercancel',()=>x0=null);
- if(!calm)setInterval(()=>{if(!wide.matches&&seen[el.id]&&!document.hidden&&performance.now()-hold>ms)next(-1)},ms)}
+ if(ms&&!calm)setInterval(()=>{if(!wide.matches&&seen[el.id]&&!document.hidden&&performance.now()-hold>ms)next(-1)},ms)}
 vis($('#steps'),'steps');vis($('#orb'),'orb');
-deck($('#steps'),[2,1,0],6000);deck($('#orb'),[0,1,2],8000);
+deck($('#steps'),[2,1,0],0);deck($('#orb'),[0,1,2],8000);
 
 // шаги на десктопе: активный шаг по очереди
 const st=$$('.st'),glow=$('#glow');let cur=-1,over=false;
-const act=i=>{cur=i;st.forEach((c,k)=>c.classList.toggle('act',k===i));glow.style.setProperty('--gx',(i-1)*27+'vw')};
-st.forEach((c,i)=>{c.onpointerenter=()=>{over=true;if(wide.matches)act(i)};c.onpointerleave=()=>over=false});
-if(!calm)setInterval(()=>{if(wide.matches&&seen.steps&&!over&&!document.hidden)act((cur+1)%3)},2800);
+const act=i=>{cur=i;st.forEach((c,k)=>c.classList.toggle('act',k===i));glow.style.setProperty('--gx',(i<0?0:i-1)*27+'vw')};
+st.forEach((c,i)=>{c.onpointerenter=()=>{over=true;if(wide.matches)act(i)};c.onpointerleave=()=>{over=false;act(-1)}});
+if(!calm){const so=new IntersectionObserver(e=>{if(!e[0].isIntersecting||!wide.matches)return;so.disconnect();[0,1,2,-1].forEach((k,j)=>setTimeout(()=>{if(!over)act(k)},500+j*1400))},{threshold:.45});so.observe($('#steps'))}
 
 // «Почему TBird»: карточки медленно едут по кольцу
 const orb=$('#orb'),oc=$$('.dc',orb);let A=0,Bb=0,ang=0,sp=1,stop=false,last=0;const base=[207,87,327],TURN=80;
@@ -445,21 +435,17 @@ const ro=new ResizeObserver(size);oc.forEach(c=>ro.observe(c));ro.observe(orb);w
 
 // отзывы: лента плывёт сама, можно тянуть
 const rl=$('#rl'),n0=rl.children.length;[...rl.children].forEach(c=>{const k=c.cloneNode(true);k.setAttribute('aria-hidden','true');rl.append(k)});
-let pos=0,rh=false,dx=null,dp=0;vis(rl,'rl');
+let dx=null,dp=0;
 const span=()=>rl.children[n0].offsetLeft-rl.children[0].offsetLeft;
-const start=()=>{if(!mid.matches){const c=rl.children[1];rl.scrollLeft=c.offsetLeft-(rl.clientWidth-c.offsetWidth)/2}else rl.scrollLeft=0;pos=rl.scrollLeft};mid.addEventListener('change',start);start();addEventListener('load',start,{once:true});
-rl.onpointerenter=()=>rh=true;rl.onpointerleave=()=>{rh=false;dx=null;rl.classList.remove('drag')};
+const start=()=>{if(!mid.matches){const c=rl.children[1];rl.scrollLeft=c.offsetLeft-(rl.clientWidth-c.offsetWidth)/2}else rl.scrollLeft=0};mid.addEventListener('change',start);start();addEventListener('load',start,{once:true});
+rl.onpointerleave=()=>{dx=null;rl.classList.remove('drag')};
 rl.onpointerdown=e=>{if(e.pointerType==='mouse'){dx=e.clientX;dp=rl.scrollLeft;rl.classList.add('drag')}};
 rl.onpointermove=e=>{if(dx!==null){let t=dp-(e.clientX-dx);const s=span();if(t<0){t+=s;dp+=s}else if(t>=s){t-=s;dp-=s}rl.scrollLeft=t}};rl.onpointerup=()=>{dx=null;rl.classList.remove('drag')};
 rl.onkeydown=e=>{if(/Arrow(Left|Right)/.test(e.key)){e.preventDefault();rl.scrollBy({left:(e.key==='ArrowRight'?1:-1)*(rl.children[0].offsetWidth+30),behavior:'smooth'})}};
 
-// призыв: лёгкий параллакс за курсором
-const cd=$('#cd'),gi=$('.girl'),ha=$('.hand');io.observe(cd);
-cd.onpointermove=e=>{if(calm)return;const r=cd.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5;gi.style.transform=`translateX(${x*-26}px)`;ha.style.transform=`translateX(${x*34}px)`};
 
 function tick(t){const dt=Math.min(.05,(t-last)/1000);last=t;
  if(wide.matches&&seen.orb){sp+=((stop?0:1)-sp)*Math.min(1,dt*4);ang=(ang+360/TURN*dt*sp)%360;place()}
- if(mid.matches&&seen.rl){if(rh||document.activeElement===rl)pos=rl.scrollLeft;else{pos+=26*dt;const s=span();if(pos>=s)pos-=s;rl.scrollLeft=pos}}
  requestAnimationFrame(tick)}
 if(!calm)requestAnimationFrame(t=>{last=t;tick(t)});
 
