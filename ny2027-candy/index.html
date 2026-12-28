@@ -44,6 +44,10 @@ header p{margin-top:8px;font-size:clamp(17px,1.6vw,20px)}
 @keyframes peek{from{transform:translateY(75%)}}
 #paper{position:relative;display:grid;grid-template-columns:clamp(30px,8vw,64px) minmax(0,1fr) clamp(30px,8vw,64px);background:#fff;color:var(--ink);box-shadow:0 14px 30px #0a2c5866;animation:unfold .6s cubic-bezier(.2,1.2,.4,1) backwards}
 #paper:focus{outline:none}
+#x{position:absolute;z-index:2;right:-10px;top:-20px;width:48px;height:48px;padding:13px;border:3px solid var(--a);border-radius:50%;background:#fff;color:var(--a);cursor:pointer}
+#x:hover{background:var(--a);color:#fff}
+#x svg{display:block}
+#x:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @keyframes unfold{from{transform:scale(.35,.12)}}
 #paper i{background:repeating-linear-gradient(90deg,var(--a) 0 9px,var(--b) 9px 13px)}
 .in{padding:clamp(18px,3vw,28px) clamp(16px,3.4vw,34px);text-align:center;border:solid var(--a);border-width:8px 0}
@@ -62,7 +66,7 @@ header p{margin-top:8px;font-size:clamp(17px,1.6vw,20px)}
 <header><h1>С&nbsp;Новым годом!</h1><p>Выберите конфету, внутри предсказание на&nbsp;2027&nbsp;год</p></header>
 <div id="hang"></div></div>
 <section id="open" hidden><div class="wrap"><button id="pet" type="button" aria-label="Погладить"></button>
-<div id="paper" tabindex="-1"><i></i><div class="in"><p class="name"><svg viewBox="0 0 60 60" id="mot" aria-hidden="true"></svg><span id="nm"></span></p><p id="text"></p><p class="sign">С&nbsp;праздником!<br>Студия «Тандем»</p></div><i></i></div></div></section>
+<div id="paper" tabindex="-1"><button id="x" type="button" aria-label="Закрыть и выбрать другую конфету"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5 19 19M19 5 5 19" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button><i></i><div class="in"><p class="name"><svg viewBox="0 0 60 60" id="mot" aria-hidden="true"></svg><span id="nm"></span></p><p id="text"></p><p class="sign">С&nbsp;праздником!<br>Студия «Тандем»</p></div><i></i></div></div></section>
 <script>{
 // ---- Предсказания: берутся случайно, по одному на человека ----
 const cards=[
@@ -156,6 +160,9 @@ $('hang').onclick=async e=>{const b=e.target.closest('.c');if(!b||document.body.
   await f.animate([{transform:'none'},{transform:T}],{duration:650,easing:'cubic-bezier(.3,.9,.4,1)',fill:'forwards'}).finished;
   await f.animate([0,-7,7,-9,9,-5,0].map(a=>({transform:T+` rotate(${a}deg)`})),{duration:520,fill:'forwards'}).finished;f.remove()}
  reveal(s);burst();$('paper').focus({preventScroll:true})};
+// Закрыть: крестик, щелчок мимо фантика или Esc; конфета возвращается на верёвку
+function shut(){if($('open').hidden)return;$('open').hidden=true;document.body.classList.remove('done');const g=document.querySelector('.c.gone');document.querySelectorAll('.c').forEach(b=>{b.classList.remove('gone');b.tabIndex=0});try{localStorage.removeItem('candy27')}catch(e){}if(g)g.focus({preventScroll:true})}
+$('x').onclick=shut;$('open').onclick=e=>{if(!e.target.closest('#paper,#pet'))shut()};addEventListener('keydown',e=>{if(e.key=='Escape')shut()});
 $('pet').onclick=()=>calm.matches||$('pet').animate([{transform:'none'},{transform:'translateY(-34px)'},{transform:'none'}],{duration:450,easing:'ease-out'});
 // Повторный заход показывает уже выбранную конфету; адрес с #new начинает заново
 try{if(location.hash=='#new')localStorage.removeItem('candy27');else{const s=JSON.parse(localStorage.getItem('candy27'));if(s&&candies[s.i]&&texts[s.t])reveal(s)}}catch(e){}
