@@ -74,21 +74,14 @@ header p{margin-top:8px;font-size:clamp(17px,1.6vw,20px)}
 <section id="open" hidden><div class="wrap"><button id="pet" type="button" aria-label="Погладить"></button>
 <div id="paper" tabindex="-1"><button id="x" type="button" aria-label="Закрыть и выбрать другую конфету"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5 19 19M19 5 5 19" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button><i></i><div class="in"><p class="name"><svg viewBox="0 0 60 60" id="mot" aria-hidden="true"></svg><span id="nm"></span></p><p id="text"></p><p class="sign">С&nbsp;праздником!<br>Студия «Тандем»</p></div><i></i></div></div></section>
 <script>{
-// ---- Предсказания: берутся случайно, по одному на человека ----
-const cards=[
-{a:'goat',p:'clover',who:'козочка с клевером',t:['Удача найдёт вас сама. Она уже спросила адрес.','Повезёт там, где вы даже не покупали билет.']},
-{a:'sheep',p:'mask',who:'овечка в маске для сна',t:['Все срочные письма научатся ждать до утра.','Вы наконец выспитесь. Овец считать не придётся, мы уже всех пересчитали.']},
-{a:'goat',p:'case',who:'козочка с чемоданом',t:['Отпуск случится целиком, без созвона «буквально на пять минут».','Одна незапланированная поездка окажется лучшей за год.']},
-{a:'sheep',p:'balloon',who:'овечка с шариком',t:['То, что казалось тяжёлым, вдруг станет лёгким.','Одно спокойное «да» в начале года потянет за собой много хорошего.']},
-{a:'goat',p:'flag',who:'козочка-альпинистка',t:['Гора, на которую вы смотрите с опаской, окажется холмом с отличным видом.','Вы заберётесь выше, чем собирались, и даже не запыхаетесь.']},
-{a:'sheep',p:'shades',who:'овечка в солнечных очках',t:['Хорошая погода будет совпадать с вашими выходными.','Год пройдёт так, что завидовать будете себе сами.']},
-{a:'goat',p:'paper',who:'козочка, которая что-то жуёт',t:['Лишнюю встречу из календаря кто-то съест. Не спрашивайте кто.','Скучные бумаги исчезнут сами. Козочка ни при чём.']},
-{a:'sheep',p:'scarf',who:'овечка в шарфе',t:['Всё, что запуталось, распутается. А из остатков выйдет шарф.','Рядом будут те, с кем тепло в любую погоду.']},
-{a:'goat',p:'wreath',who:'козочка в венке',t:['То, что вы посадили в этом году, в следующем зацветёт.','Комплиментов будет больше, чем вы успеете скромно отклонить.']},
-{a:'sheep',p:'gift',who:'овечка с подарком',t:['Приятный сюрприз придёт в самый обычный вторник.','Вам вернётся что-то хорошее, о чём вы давно забыли.']},
-{a:'goat',p:'star',who:'козочка со звездой',t:['Сбудется желание, которое вы почти постеснялись загадать.','Звёзды сойдутся. Козочка лично проследит.']},
-{a:'sheep',p:'umbrella',who:'овечка под зонтом',t:['Зонт пригодится всего раз, и то для красоты.','Мелкие неприятности пройдут стороной, даже не поздоровавшись.']}];
-
+// ---- Предсказания: t у каждой конфеты ниже — номер строки в этом списке, счёт с нуля ----
+const texts=[
+'Хорошая погода будет совпадать с вашими выходными.',
+'Гора, на которую вы смотрите с опаской, окажется холмом с отличным видом.',
+'То, что вы посадили в этом году, в следующем зацветёт.',
+'Год подарит историю, которую вы будете тепло вспоминать ещё лет десять.',
+'Хороших поводов собраться будет больше, чем свободных выходных.',
+'Одна случайная встреча изменит планы к лучшему.'];
 const coats={goat:[['#ffffff','#d5d9e6','#8b90a5'],['#b9bfcd','#959cb0','#ffffff'],['#6d6474','#554d5c','#f1eef4']],
 sheep:[['#ffffff','#d3d8e8','#4a4654'],['#fbeff4','#dfc3d0','#6b4a5a'],['#7b7f92','#61657a','#efeff5']]};
 const D='#23222b',R='#b3121b';
@@ -117,25 +110,25 @@ function goat([w,s,k],p){const lt=w=='#6d6474',pt=k;
 
 const nb=s=>s.replace(/(^|[\s«])([а-яё]{1,3}) /gi,'$1$2\u00a0').replace(/(^|[\s«\u00a0])([а-яё]{1,3}) /gi,'$1$2\u00a0');
 
-const texts=cards.flatMap(c=>c.t),$=i=>document.getElementById(i),rnd=n=>Math.floor(Math.random()*n),calm=matchMedia('(prefers-reduced-motion:reduce)');
+const $=i=>document.getElementById(i),rnd=n=>Math.floor(Math.random()*n),calm=matchMedia('(prefers-reduced-motion:reduce)');
 const W='#fff',N='#14254d';
 const mini=(s)=>`<svg x="0" y="2" width="60" height="56" viewBox="100 56 400 290">${s.replace(/id="c"/g,'').replace(/clip-path="url\(#c\)"/g,'').replace('@F','')}</svg>`;
 const headOf=s=>s.slice(s.indexOf('<g class="head">'));
 const flake=(x,y,r,c,w=2.5)=>[0,60,120].map(a=>`<path d="M${x-r} ${y}h${2*r}M${x-r*.6} ${y}l${-r*.28} ${-r*.28}M${x-r*.6} ${y}l${-r*.28} ${r*.28}M${x+r*.6} ${y}l${r*.28} ${-r*.28}M${x+r*.6} ${y}l${r*.28} ${r*.28}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" transform="rotate(${a} ${x} ${y})"/>`).join('');
 // ---- Конфеты: название в две строки, цвета фантика, рисунок 60×60 ----
 const candies=[
-{n:['Рога','изобилия'],a:'#e3263a',b:'#ffd23f',m:mini(headOf(goat(coats.goat[0],{})))},
-{n:['Полярная','овечка'],a:'#2391e6',b:'#ffffff',m:mini(headOf(sheep(coats.sheep[0],{})))},
-{n:['Без пяти','двенадцать'],a:'#4a63f0',b:'#ffd23f',m:el(30,30,27,27,'#f05a4a')+el(30,30,21,21,W)+line('M30 30V14M30 30 23 17',N,3.5)+[0,90,180,270].map(a=>`<path d="M30 11v4" stroke="${N}" stroke-width="2.500" transform="rotate(${a} 30 30)"/>`).join('')+el(30,30,3,3,'#f05a4a')},
-{n:['Румяный','снегирь'],a:'#3fa9e0',b:'#ffffff',m:line('M4 50Q30 44 56 50','#6b4a3a',4)+fl('M12 48 4 58 16 52Z',N)+el(30,32,20,19,N)+el(35,36,15,14,'#e0392f')+el(41,17,11,10,N)+fl('M50 15l9 3-9 4Z','#f2a33a')+el(44,15,2.5,2.5,W)+fl('M12 28q14 2 16 18-14 2-18-8Z','#7f90b5')},
-{n:['Рейс','в отпуск'],a:'#0fa79b',b:'#ffe066',m:`<g transform="rotate(38 30 30)">${fl('M30 2c12 10 13 28 9 42H21C17 30 18 12 30 2Z',W)}${fl('M30 2c5 4 8 9 9.500 14h-19C22 11 25 6 30 2Z','#e0392f')}${fl('M20 32 9 48l12-3ZM40 32l11 16-12-3Z','#e0392f')}${el(30,25,5,5,'#5aaed6')}${fl('M23 46h14l-7 14Z','#ffe066')}</g>`},
-{n:['Лесная','премия'],a:'#1f9d58',b:'#f6f7f2',m:fl('M30 3 44 20h-7l12 14h-8l13 16H6l13-16h-8l12-14h-7Z','#7fd08f')+fl('M27 50h6v8h-6Z','#6b4a3a')+el(24,30,3,3,'#e0392f')+el(37,41,3,3,'#ffe066')+el(20,44,3,3,W)+fl(star(30,5,6),'#ffe066')},
-{n:['Мандариновый','вторник'],a:'#f57c14',b:'#ffffff',m:el(30,34,24,22,'#ffb238')+el(23,26,6,4,'#ffe2a6',-30)+fl('M30 14q12-14 24-6-8 12-24 6Z','#1d7a4b')+line('M30 16v-7','#6b4a3a',3)+[[36,38],[24,42],[40,28],[32,47]].map(q=>el(...q,1.5,1.5,'#ee7a1d')).join('')},
-{n:['Тихий','час'],a:'#8059e8',b:'#ffffff',m:fl('M40 6A25 25 0 1 0 54 42 21 21 0 0 1 40 6Z','#ffe066')+fl(star(47,16,7),W)+fl(star(52,31,4),W)+line('M22 28q4 4 8 0M20 38q6 5 11 1','#8a6a1a',2.5)},
-{n:['Снеговик','на связи'],a:'#e2548a',b:'#ffffff',m:el(30,44,17,15,W)+el(30,21,12.5,12,W)+fl('M20 11h20l-3-10H23Z',N)+fl('M31 21l14 4-14 2Z','#ee7a1d')+el(26,18,1.8,1.8,N)+el(34,18,1.8,1.8,N)+line('M18 32q12 6 24 0','#1f7fc4',5)+el(30,42,1.8,1.8,N)+el(30,49,1.8,1.8,N)},
-{n:['Горка','с горкой'],a:'#2a9fd0',b:'#ffd23f',m:fl('M2 56 24 12 40 40 46 30 60 56Z',W)+fl('M24 12l-8 16 6-3 4 5 5-5 3 5Z','#bfe3f3')+line('M36 52h18q5 0 5-5M40 52v-5M51 52v-5M37 46h17','#e0392f',3.5)},
-{n:['Звёздный','шанс'],a:'#c81f5c',b:'#ffd23f',m:fl(star(30,32,28),'#ffd23f')+fl(star(30,32,17),'#f05a4a')+fl(star(30,32,8),W)},
-{n:['Первый','снег'],a:'#f3f6fb',b:'#d2232f',ink:'#d2232f',m:flake(30,30,26,'#1f7fc4',3.5)+el(30,30,4,4,'#d2232f')}];
+{n:['Рога','изобилия'],t:3,a:'#e3263a',b:'#ffd23f',m:mini(headOf(goat(coats.goat[0],{})))},
+{n:['Полярная','овечка'],t:1,a:'#2391e6',b:'#ffffff',m:mini(headOf(sheep(coats.sheep[0],{})))},
+{n:['Без пяти','двенадцать'],t:4,a:'#4a63f0',b:'#ffd23f',m:el(30,30,27,27,'#f05a4a')+el(30,30,21,21,W)+line('M30 30V14M30 30 23 17',N,3.5)+[0,90,180,270].map(a=>`<path d="M30 11v4" stroke="${N}" stroke-width="2.500" transform="rotate(${a} 30 30)"/>`).join('')+el(30,30,3,3,'#f05a4a')},
+{n:['Румяный','снегирь'],t:5,a:'#3fa9e0',b:'#ffffff',m:line('M4 50Q30 44 56 50','#6b4a3a',4)+fl('M12 48 4 58 16 52Z',N)+el(30,32,20,19,N)+el(35,36,15,14,'#e0392f')+el(41,17,11,10,N)+fl('M50 15l9 3-9 4Z','#f2a33a')+el(44,15,2.5,2.5,W)+fl('M12 28q14 2 16 18-14 2-18-8Z','#7f90b5')},
+{n:['Рейс','в отпуск'],t:0,a:'#0fa79b',b:'#ffe066',m:`<g transform="rotate(38 30 30)">${fl('M30 2c12 10 13 28 9 42H21C17 30 18 12 30 2Z',W)}${fl('M30 2c5 4 8 9 9.500 14h-19C22 11 25 6 30 2Z','#e0392f')}${fl('M20 32 9 48l12-3ZM40 32l11 16-12-3Z','#e0392f')}${el(30,25,5,5,'#5aaed6')}${fl('M23 46h14l-7 14Z','#ffe066')}</g>`},
+{n:['Лесная','премия'],t:2,a:'#1f9d58',b:'#f6f7f2',m:fl('M30 3 44 20h-7l12 14h-8l13 16H6l13-16h-8l12-14h-7Z','#7fd08f')+fl('M27 50h6v8h-6Z','#6b4a3a')+el(24,30,3,3,'#e0392f')+el(37,41,3,3,'#ffe066')+el(20,44,3,3,W)+fl(star(30,5,6),'#ffe066')},
+{n:['Мандариновый','вторник'],t:4,a:'#f57c14',b:'#ffffff',m:el(30,34,24,22,'#ffb238')+el(23,26,6,4,'#ffe2a6',-30)+fl('M30 14q12-14 24-6-8 12-24 6Z','#1d7a4b')+line('M30 16v-7','#6b4a3a',3)+[[36,38],[24,42],[40,28],[32,47]].map(q=>el(...q,1.5,1.5,'#ee7a1d')).join('')},
+{n:['Тихий','час'],t:0,a:'#8059e8',b:'#ffffff',m:fl('M40 6A25 25 0 1 0 54 42 21 21 0 0 1 40 6Z','#ffe066')+fl(star(47,16,7),W)+fl(star(52,31,4),W)+line('M22 28q4 4 8 0M20 38q6 5 11 1','#8a6a1a',2.5)},
+{n:['Снеговик','на связи'],t:5,a:'#e2548a',b:'#ffffff',m:el(30,44,17,15,W)+el(30,21,12.5,12,W)+fl('M20 11h20l-3-10H23Z',N)+fl('M31 21l14 4-14 2Z','#ee7a1d')+el(26,18,1.8,1.8,N)+el(34,18,1.8,1.8,N)+line('M18 32q12 6 24 0','#1f7fc4',5)+el(30,42,1.8,1.8,N)+el(30,49,1.8,1.8,N)},
+{n:['Горка','с горкой'],t:1,a:'#2a9fd0',b:'#ffd23f',m:fl('M2 56 24 12 40 40 46 30 60 56Z',W)+fl('M24 12l-8 16 6-3 4 5 5-5 3 5Z','#bfe3f3')+line('M36 52h18q5 0 5-5M40 52v-5M51 52v-5M37 46h17','#e0392f',3.5)},
+{n:['Звёздный','шанс'],t:3,a:'#c81f5c',b:'#ffd23f',m:fl(star(30,32,28),'#ffd23f')+fl(star(30,32,17),'#f05a4a')+fl(star(30,32,8),W)},
+{n:['Первый','снег'],t:2,a:'#f3f6fb',b:'#d2232f',ink:'#d2232f',m:flake(30,30,26,'#1f7fc4',3.5)+el(30,30,4,4,'#d2232f')}];
 const fan=(c,f)=>{const g=`<path d="M52 40 8 20l6 14-12 6 8 10-9 9 11 7-5 13 45-19Z" fill="${c.a}"/><path d="M50 46 12 36M50 53 9 51M50 60 12 66M50 65 10 78" stroke="${c.b}" stroke-width="4"/><path d="M52 40 8 20l6 14-12 6 8 10-9 9 11 7-5 13 45-19Z" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>`;return f?`<g transform="matrix(-1 0 0 1 240 0)">${g}</g>`:g};
 function candy(c,i){const ink=c.ink||'#fff',fs=Math.min(20,Math.round(170/Math.max(...c.n.map(q=>q.length))));
  return `<svg viewBox="0 0 240 104" aria-hidden="true"><path d="M120-2V20" stroke="#fff" stroke-width="2.500"/><g>${fan(c)}${fan(c,1)}<clipPath id="b${i}"><rect x="44" y="16" width="152" height="74" rx="20"/></clipPath><rect x="44" y="16" width="152" height="74" rx="20" fill="${c.a}"/><g clip-path="url(#b${i})"><path d="M44 22H196M44 84H196" stroke="${c.b}" stroke-width="5"/><path d="M44 76h152v14H44Z" fill="#0a2c58" opacity=".16"/></g><rect x="44" y="16" width="152" height="74" rx="20" fill="none" stroke="#fff" stroke-width="3"/><g transform="translate(51 24)">${c.m}</g><g fill="${ink}" font-family="Lobster,cursive" font-size="${fs}" text-anchor="middle" stroke="${c.ink?"#fff":"#0a1030"}" stroke-opacity=".55" stroke-width="3" stroke-linejoin="round" paint-order="stroke"><text x="152" y="50">${c.n[0]}</text><text x="152" y="${50+fs}">${c.n[1]}</text></g><path d="M62 28H150" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".5"/><path d="M114 10h12v18h-12Z" fill="#e9c9a0" stroke="#0a2c58" stroke-opacity=".35" stroke-width="1.500"/></g></svg>`}
@@ -167,10 +160,10 @@ function lay(){const S=$('stage'),w=S.clientWidth,mob=w<700,cols=mob?2:4,rows=12
 // ---- Выбор ----
 function reveal(s){const c=candies[s.i];document.body.classList.add('done');$('hang').children[s.i].classList.add('gone');document.querySelectorAll('.c').forEach(b=>b.tabIndex=-1);
  const P=$('paper');P.style.setProperty('--a',c.ink?c.ink:c.a);P.style.setProperty('--b',c.ink?'#fff':c.b);$('mot').innerHTML=/Снег|снег|овечка|Снеговик/.test(c.n.join())&&!c.ink?`<circle cx="30" cy="30" r="30" fill="${c.a}"/><g transform="translate(6 6) scale(.8)">${c.m}</g>`:c.m;
- $('nm').textContent=nb('«'+c.n.join(' ')+'»');$('text').textContent=nb(texts[s.t]);$('pet').innerHTML=pet(s);$('open').hidden=false}
+ $('nm').textContent=nb('«'+c.n.join(' ')+'»');$('text').textContent=nb(texts[c.t]);$('pet').innerHTML=pet(s);$('open').hidden=false}
 function burst(){if(calm.matches)return;const x0=innerWidth/2,y0=innerHeight/2,col=['#ffd23f','#ff5a4a','#7fe0a0','#fff','#ff9ccf'];for(let i=0;i<34;i++){const d=document.createElement('div');d.className='bit';d.innerHTML=`<svg viewBox="0 0 18 18"><path d="${i%2?star(9,9,9):'M2 6 16 3 14 13 4 15Z'}" fill="${col[i%5]}"/></svg>`;d.style.left=x0+'px';d.style.top=y0+'px';document.body.append(d);const a=Math.random()*6.28,r=140+Math.random()*320,x=Math.cos(a)*r,y=Math.sin(a)*r*.7-90;
  d.animate([{transform:'scale(.2)'},{transform:`translate(${x}px,${y}px) rotate(${x}deg)`,opacity:1,offset:.45,easing:'ease-in'},{transform:`translate(${x*1.150}px,${y+420}px) rotate(${x*3}deg)`,opacity:0}],{duration:1600+rnd(800),easing:'ease-out'}).onfinish=()=>d.remove()}}
-$('hang').onclick=async e=>{const b=e.target.closest('.c');if(!b||document.body.classList.contains('done'))return;const s={i:+b.dataset.i,t:rnd(texts.length),p:rnd(6)};try{localStorage.setItem('candy27n',JSON.stringify(s))}catch(e){}
+$('hang').onclick=async e=>{const b=e.target.closest('.c');if(!b||document.body.classList.contains('done'))return;const s={i:+b.dataset.i,p:rnd(6)};try{localStorage.setItem('candy27n',JSON.stringify(s))}catch(e){}
  if(!calm.matches){const r=b.getBoundingClientRect(),w=b.offsetWidth,h=b.offsetHeight,f=document.createElement('div');f.id='fly';f.innerHTML=b.innerHTML.replace(/id="b/g,'id="z').replace(/#b(\d)/g,'#z$1');f.style.cssText=`width:${w}px;left:${r.left+r.width/2-w/2}px;top:${r.top}px`;document.body.append(f);b.classList.add('gone');document.body.classList.add('done');
   const dx=innerWidth/2-(r.left+r.width/2),dy=innerHeight/2-(r.top+h/2),k=Math.min(2,innerWidth*.8/w),T=`translate(${dx}px,${dy}px) scale(${k})`;
   await f.animate([{transform:'none'},{transform:T}],{duration:650,easing:'cubic-bezier(.3,.9,.4,1)',fill:'forwards'}).finished;
@@ -181,6 +174,6 @@ function shut(){if($('open').hidden)return;$('open').hidden=true;document.body.c
 $('x').onclick=shut;$('open').onclick=e=>{if(!e.target.closest('#paper,#pet'))shut()};addEventListener('keydown',e=>{if(e.key=='Escape')shut()});
 $('pet').onclick=()=>calm.matches||$('pet').animate([{transform:'none'},{transform:'translateY(-34px)'},{transform:'none'}],{duration:450,easing:'ease-out'});
 // Повторный заход показывает уже выбранную конфету; адрес с #new начинает заново
-try{if(location.hash=='#new')localStorage.removeItem('candy27n');else{const s=JSON.parse(localStorage.getItem('candy27n'));if(s&&candies[s.i]&&texts[s.t])reveal(s)}}catch(e){}
+try{if(location.hash=='#new')localStorage.removeItem('candy27n');else{const s=JSON.parse(localStorage.getItem('candy27n'));if(s&&candies[s.i])reveal(s)}}catch(e){}
 let lw=0,lh=0;const ro=new ResizeObserver(()=>{if(innerWidth!==lw||Math.abs(innerHeight-lh)>90){lw=innerWidth;lh=innerHeight;lay()}});lay();ro.observe(document.documentElement);document.fonts&&document.fonts.ready.then(lay);
 }</script></body></html>
