@@ -77,17 +77,17 @@ header p{margin-top:8px;font-size:clamp(17px,1.6vw,20px)}
 // ---- Предсказания: t у каждой конфеты ниже — номер строки в этом списке, счёт с нуля ----
 const texts=[
 'Хорошая погода будет совпадать с вашими выходными.',
-'Гора, на которую вы смотрите с опаской, окажется холмом с отличным видом.',
-'То, что вы посадили в этом году, в следующем зацветёт.',
-'Год подарит историю, которую вы будете тепло вспоминать ещё лет десять.',
-'Хороших поводов собраться будет больше, чем свободных выходных.',
+'Гора, на которую вы смотрите с опаской, окажется зелёным холмом с отличным видом.',
+'То, что вы посадили в 2026 году, в 2027 зацветёт.',
+'Год подарит событие, которое вы будете тепло вспоминать ещё лет десять.',
+'Хороших поводов собраться будет больше, готовьте слоты в календаре на выходные.',
 'Одна случайная встреча изменит планы к лучшему.',
 'Кто-то скажет вам «спасибо» в тот день, когда это будет особенно нужно.',
 'Долгая дорога покажется короткой, потому что попутчики будут хорошими.',
-'Дверь, в которую вы давно собирались постучать, окажется открытой.',
+'Дверь, в которую вы давно и упорно стучали, наконец откроется.',
 'Однажды утром вы поймёте, что всё уже получилось.',
 'Вы поделитесь последней долькой, и вам вернётся целый мандарин.',
-'Первый шаг дастся легко, остальные подтянутся за ним.'];
+'Первый шаг дастся легко, остальные подтянутся за ним, и вы взлетите по лестнице вверх.'];
 const coats={goat:[['#ffffff','#d5d9e6','#8b90a5'],['#b9bfcd','#959cb0','#ffffff'],['#6d6474','#554d5c','#f1eef4']],
 sheep:[['#ffffff','#d3d8e8','#4a4654'],['#fbeff4','#dfc3d0','#6b4a5a'],['#7b7f92','#61657a','#efeff5']]};
 const D='#23222b',R='#b3121b';
@@ -165,7 +165,7 @@ function lay(){const S=$('stage'),w=S.clientWidth,mob=w<700,cols=mob?2:4,rows=12
  $('sky').innerHTML=`<defs><filter id="blur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="${mob?8:13}"/></filter>${gr('ly','#ffe27a')}${gr('lr','#ff6a5a')}${gr('lb','#7fc4ff')}${gr('lp','#ff9ad0')}<radialGradient id="mn" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#ffc04d"/><stop offset=".6" stop-color="#f98a1c"/><stop offset="1" stop-color="#d9610f"/></radialGradient><linearGradient id="sn" x2="0" y2="1"><stop offset="0" stop-color="#d3def7"/><stop offset="1" stop-color="#7f95cf"/></linearGradient></defs>`+sk+`<g filter="url(#blur)">${fir}</g>${lt}`+s+herd+`<path d="M0 ${H}V${H-46}Q${w*.25} ${H-76} ${w*.5} ${H-52}T${w} ${H-50}V${H}Z" fill="url(#sn)"/>`+mn}
 // ---- Выбор ----
 function reveal(s){const c=candies[s.i];document.body.classList.add('done');$('hang').children[s.i].classList.add('gone');document.querySelectorAll('.c').forEach(b=>b.tabIndex=-1);
- const P=$('paper');P.style.setProperty('--a',c.ink?c.ink:c.a);P.style.setProperty('--b',c.ink?'#fff':c.b);$('mot').innerHTML=/Снег|снег|овечка|Снеговик/.test(c.n.join())&&!c.ink?`<circle cx="30" cy="30" r="30" fill="${c.a}"/><g transform="translate(6 6) scale(.8)">${c.m}</g>`:c.m;
+ const P=$('paper');P.style.setProperty('--a',c.ink?c.ink:c.a);P.style.setProperty('--b',c.ink?'#fff':c.b);$('mot').innerHTML=/Снег|снег|овечка|Снеговик|Горка|Рейс|Рога/.test(c.n.join())&&!c.ink?`<circle cx="30" cy="30" r="30" fill="${c.a}"/><g transform="translate(6 6) scale(.8)">${c.m}</g>`:c.m;
  $('nm').textContent=nb('«'+c.n.join(' ')+'»');$('text').textContent=nb(texts[c.t]);$('pet').innerHTML=pet(s);$('open').hidden=false}
 function burst(){if(calm.matches)return;const x0=innerWidth/2,y0=innerHeight/2,col=['#ffd23f','#ff5a4a','#7fe0a0','#fff','#ff9ccf'];for(let i=0;i<34;i++){const d=document.createElement('div');d.className='bit';d.innerHTML=`<svg viewBox="0 0 18 18"><path d="${i%2?star(9,9,9):'M2 6 16 3 14 13 4 15Z'}" fill="${col[i%5]}"/></svg>`;d.style.left=x0+'px';d.style.top=y0+'px';document.body.append(d);const a=Math.random()*6.28,r=140+Math.random()*320,x=Math.cos(a)*r,y=Math.sin(a)*r*.7-90;
  d.animate([{transform:'scale(.2)'},{transform:`translate(${x}px,${y}px) rotate(${x}deg)`,opacity:1,offset:.45,easing:'ease-in'},{transform:`translate(${x*1.150}px,${y+420}px) rotate(${x*3}deg)`,opacity:0}],{duration:1600+rnd(800),easing:'ease-out'}).onfinish=()=>d.remove()}}
